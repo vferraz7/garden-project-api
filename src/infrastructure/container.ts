@@ -7,6 +7,7 @@ const {
   InventoryRepositoryMongo,
   UserRepositoryMongo,
   RefreshTokenRepositoryMongo,
+  GerminationRepositoryMongo,
 } = require("./repositories");
 
 const {
@@ -40,6 +41,15 @@ const {
 } = require("../use-cases/inventory");
 
 const {
+  ListGerminations,
+  GetGerminationById,
+  CreateGermination,
+  UpdateGermination,
+  DeleteGermination,
+  PromoteGerminationSeed,
+} = require("../use-cases/germinations");
+
+const {
   RegisterUser,
   LoginUser,
   RefreshSession,
@@ -51,6 +61,7 @@ const logRepository = new LogRepositoryMongo();
 const inventoryRepository = new InventoryRepositoryMongo();
 const userRepository = new UserRepositoryMongo();
 const refreshTokenRepository = new RefreshTokenRepositoryMongo();
+const germinationRepository = new GerminationRepositoryMongo();
 
 const listGardens = new ListGardens(gardenRepository);
 const getGardenById = new GetGardenById(gardenRepository);
@@ -75,6 +86,13 @@ const createInventoryItem = new CreateInventoryItem(inventoryRepository);
 const updateInventoryItem = new UpdateInventoryItem(inventoryRepository);
 const deleteInventoryItem = new DeleteInventoryItem(inventoryRepository);
 const listLowStockItems = new ListLowStockItems(inventoryRepository);
+
+const listGerminations = new ListGerminations(germinationRepository);
+const getGerminationById = new GetGerminationById(germinationRepository);
+const createGermination = new CreateGermination(germinationRepository);
+const updateGermination = new UpdateGermination(germinationRepository);
+const deleteGermination = new DeleteGermination(germinationRepository);
+const promoteGerminationSeed = new PromoteGerminationSeed(germinationRepository, gardenRepository);
 
 const registerUser = new RegisterUser(userRepository);
 const loginUser = new LoginUser(userRepository, refreshTokenRepository);
@@ -103,6 +121,12 @@ module.exports = {
   updateInventoryItem,
   deleteInventoryItem,
   listLowStockItems,
+  listGerminations,
+  getGerminationById,
+  createGermination,
+  updateGermination,
+  deleteGermination,
+  promoteGerminationSeed,
   registerUser,
   loginUser,
   refreshSession,

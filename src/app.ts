@@ -7,6 +7,7 @@ const authRoutes = require("./routes/auth.routes");
 const gardensRoutes = require("./routes/gardens.routes");
 const logsRoutes = require("./routes/logs.routes");
 const inventoryRoutes = require("./routes/inventory.routes");
+const germinationsRoutes = require("./routes/germinations.routes");
 
 if (process.env.NODE_ENV === "production") {
   const raw = process.env.CORS_ORIGIN;
@@ -94,6 +95,14 @@ app.get("/api", (req, res) => {
         "PATCH /api/inventory/:id": "Atualiza item",
         "DELETE /api/inventory/:id": "Remove item",
       },
+      germinations: {
+        "GET /api/germinations": "Lista lotes de germinação (autenticado). Query: status (active|closed), limit, skip",
+        "GET /api/germinations/:id": "Lote por id",
+        "POST /api/germinations": "Inicia lote (idempotente por id)",
+        "PATCH /api/germinations/:id": "Atualiza lote (sementes enviadas ao jardim são preservadas)",
+        "DELETE /api/germinations/:id": "Remove lote (422 se já enviou mudas ao jardim)",
+        "POST /api/germinations/:id/seeds/:seedId/promote": "Corpo: { gardenId, plant } — envia a semente ao jardim como planta",
+      },
     },
   });
 });
@@ -102,6 +111,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/gardens", businessApiLimiter, gardensRoutes);
 app.use("/api/logs", businessApiLimiter, logsRoutes);
 app.use("/api/inventory", businessApiLimiter, inventoryRoutes);
+app.use("/api/germinations", businessApiLimiter, germinationsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Rota não encontrada", path: req.path });

@@ -57,6 +57,10 @@ class GardenRepositoryMongo extends GardenRepository {
     const oid = toOwnerObjectId(ownerId);
     const garden = await Garden.findOne({ id: gardenId, ownerId: oid });
     if (!garden) return null;
+    // Idempotente por plant.id: o outbox do app pode reenviar o mesmo POST
+    // depois de um timeout — sem isso a planta era duplicada.
+    const existing = plant?.id ? garden.plants.find((p) => p.id === plant.id) : null;
+    if (existing) return existing.toObject ? existing.toObject() : existing;
     garden.plants.push(plant);
     garden.plantsCount = garden.plants.length;
     await garden.save();

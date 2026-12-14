@@ -11,6 +11,16 @@ const ENVIRONMENTS = [
 ];
 const PLANT_STATUSES = ["healthy", "thirsty"];
 
+// Origem rastreável da planta (hoje: semente de um lote de germinação).
+const plantSourceSchema = new mongoose.Schema(
+  {
+    kind: { type: String, enum: ["germination"], required: true },
+    batchId: { type: String, required: true },
+    seedId: { type: String, required: true },
+  },
+  { _id: false }
+);
+
 const plantSchema = new mongoose.Schema(
   {
     id: { type: String, required: true },
@@ -26,6 +36,9 @@ const plantSchema = new mongoose.Schema(
     ageRefDate: { type: Date, default: null },
     origin: { type: String, enum: ["seed", "clone"], default: "seed" },
     seedBank: { type: String, default: "" },
+    seedSex: { type: String, enum: ["feminized", "regular", ""], default: "" },
+    flowering: { type: String, enum: ["auto", "photo", ""], default: "" },
+    source: { type: plantSourceSchema, default: null },
     phenotype: {
       type: String,
       enum: ["sativa", "indica", "hybrid", "unknown", ""],
